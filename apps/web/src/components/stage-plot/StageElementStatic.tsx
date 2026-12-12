@@ -81,8 +81,9 @@ const StageElementStatic: React.FC<StageElementStaticProps> = ({
   const getElementStyles = (): { className: string; style: React.CSSProperties } => {
     if (customImageUrl) {
       return {
-        className: "rounded-md flex items-center justify-center overflow-hidden",
-        style: { backgroundColor: "transparent" },
+        // Light backing so dark line-art icons stay visible on the dark stage.
+        className: "rounded-md flex items-center justify-center overflow-hidden p-1",
+        style: { backgroundColor: "#f3f4f6", boxShadow: "0 0 0 1px #d1d5db" },
       };
     }
     if (

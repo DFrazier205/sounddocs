@@ -127,8 +127,9 @@ const StageElement: React.FC<StageElementProps> = ({
   const getElementStyles = () => {
     if (customImageUrl) {
       return {
-        className: "rounded-md flex items-center justify-center overflow-hidden",
-        style: { backgroundColor: "transparent" }, // No background color if custom image
+        // Light backing so dark line-art icons stay visible on the dark stage.
+        className: "rounded-md flex items-center justify-center overflow-hidden p-1",
+        style: { backgroundColor: "#f3f4f6", boxShadow: "0 0 0 1px #d1d5db" },
       };
     }
     if (
