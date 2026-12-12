@@ -464,6 +464,7 @@ const StageElement: React.FC<StageElementProps> = ({
                 {customImageUrl ? (
                   <img
                     src={customImageUrl}
+                    crossOrigin="anonymous"
                     alt={label || "Custom image"}
                     className="object-contain w-full h-full"
                     style={{ pointerEvents: "none" }} // Prevent image from interfering with drag

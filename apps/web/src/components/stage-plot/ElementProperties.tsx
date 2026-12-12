@@ -187,6 +187,7 @@ const ElementProperties: React.FC<ElementPropertiesPanelProps> = ({
               <div className="space-y-2">
                 <img
                   src={selectedElement.customImageUrl}
+                  crossOrigin="anonymous"
                   alt="Custom element"
                   className="max-w-full h-auto rounded border border-gray-600 max-h-32 object-contain"
                 />
