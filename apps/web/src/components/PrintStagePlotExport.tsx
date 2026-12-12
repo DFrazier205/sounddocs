@@ -332,11 +332,30 @@ const PrintStagePlotExport = forwardRef<HTMLDivElement, PrintStagePlotExportProp
           symbol = "";
       }
 
+      // Custom icons (My Icons / uploaded images): draw the image on a white tile.
+      if (element.customImageUrl) {
+        innerStyle.backgroundColor = "#ffffff";
+        innerStyle.border = "1px solid #999";
+        innerStyle.borderRadius = "4px";
+        innerStyle.padding = "4px";
+        innerStyle.clipPath = undefined;
+        innerStyle.transform = undefined;
+      }
+
       return (
         <div key={element.id} style={elementStyle}>
           <div style={wrapperStyle}>
             <div style={innerStyle}>
-              <span style={symbolStyle}>{symbol}</span>
+              {element.customImageUrl ? (
+                <img
+                  src={element.customImageUrl}
+                  crossOrigin="anonymous"
+                  alt={element.label || "Custom image"}
+                  style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                />
+              ) : (
+                <span style={symbolStyle}>{symbol}</span>
+              )}
             </div>
             <div style={labelStyle}>{element.label}</div>
           </div>
