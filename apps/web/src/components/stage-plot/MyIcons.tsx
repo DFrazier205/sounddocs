@@ -273,7 +273,7 @@ const MyIcons: React.FC<MyIconsProps> = ({ userId, onAddIcon }) => {
                 title={`${icon.name}${icon.tags.length ? ` · ${icon.tags.join(", ")}` : ""}\nClick to add, or drag onto the stage`}
                 className="w-full flex flex-col items-center p-2 hover:bg-gray-700 rounded-lg transition-colors touch-manipulation cursor-grab active:cursor-grabbing"
               >
-                <div className="w-10 h-10 rounded-md flex items-center justify-center mb-1 bg-gray-700/60">
+                <div className="w-10 h-10 rounded-md flex items-center justify-center mb-1 bg-gray-100 p-1 ring-1 ring-gray-300">
                   <img
                     src={icon.public_url}
                     crossOrigin="anonymous"
