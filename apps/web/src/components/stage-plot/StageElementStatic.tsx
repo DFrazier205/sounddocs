@@ -271,6 +271,7 @@ const StageElementStatic: React.FC<StageElementStaticProps> = ({
               {customImageUrl ? (
                 <img
                   src={customImageUrl}
+                  crossOrigin="anonymous"
                   alt={label || "Custom image"}
                   className="object-contain w-full h-full"
                   draggable="false"

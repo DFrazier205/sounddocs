@@ -276,6 +276,7 @@ const MyIcons: React.FC<MyIconsProps> = ({ userId, onAddIcon }) => {
                 <div className="w-10 h-10 rounded-md flex items-center justify-center mb-1 bg-gray-700/60">
                   <img
                     src={icon.public_url}
+                    crossOrigin="anonymous"
                     alt={icon.name}
                     className="max-w-full max-h-full object-contain pointer-events-none"
                     loading="lazy"
