@@ -15,9 +15,14 @@ import {
   Blinds as Violin,
   Drum,
 } from "lucide-react";
+import MyIcons from "./MyIcons";
+import type { IconDragPayload } from "../../lib/userIcons";
 
 interface ElementToolbarProps {
   onAddElement: (type: string, label: string) => void;
+  /** Signed-in user; enables the "My Icons" library section. */
+  userId?: string | null;
+  onAddIcon?: (icon: IconDragPayload) => void;
 }
 
 interface StageElementCategory {
@@ -30,7 +35,7 @@ interface StageElementCategory {
   }[];
 }
 
-const ElementToolbar: React.FC<ElementToolbarProps> = ({ onAddElement }) => {
+const ElementToolbar: React.FC<ElementToolbarProps> = ({ onAddElement, userId, onAddIcon }) => {
   const categories: StageElementCategory[] = [
     {
       title: "Audio Equipment",
@@ -222,6 +227,7 @@ const ElementToolbar: React.FC<ElementToolbarProps> = ({ onAddElement }) => {
             </div>
           </div>
         ))}
+        {onAddIcon && <MyIcons userId={userId} onAddIcon={onAddIcon} />}
       </div>
     </div>
   );

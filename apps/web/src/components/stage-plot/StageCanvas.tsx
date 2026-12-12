@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import StageElement, { StageElementProps } from "./StageElement";
+import { IconDragPayload, USER_ICON_DRAG_TYPE } from "../../lib/userIcons";
 
 interface StageCanvasProps {
   stageSize: string;
@@ -15,6 +16,8 @@ interface StageCanvasProps {
   onElementDuplicate?: (id: string) => void;
   onElementResize?: (id: string, width: number, height: number) => void;
   isViewMode: boolean; // Prop from parent
+  /** Called when a "My Icons" icon is dropped on the stage (x/y in stage px). */
+  onDropIcon?: (icon: IconDragPayload, x: number, y: number) => void;
 }
 
 const StageCanvas: React.FC<StageCanvasProps> = ({
@@ -31,6 +34,7 @@ const StageCanvas: React.FC<StageCanvasProps> = ({
   onElementDuplicate,
   onElementResize,
   isViewMode, // Use this prop
+  onDropIcon,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -178,6 +182,27 @@ const StageCanvas: React.FC<StageCanvasProps> = ({
             touchAction: "none",
           }}
           onClick={handleCanvasClick}
+          onDragOver={(e) => {
+            if (isViewMode || !onDropIcon) return;
+            if (!Array.from(e.dataTransfer.types).includes(USER_ICON_DRAG_TYPE)) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "copy";
+          }}
+          onDrop={(e) => {
+            if (isViewMode || !onDropIcon) return;
+            const raw = e.dataTransfer.getData(USER_ICON_DRAG_TYPE);
+            if (!raw) return;
+            e.preventDefault();
+            try {
+              const icon = JSON.parse(raw) as IconDragPayload;
+              const rect = e.currentTarget.getBoundingClientRect();
+              const x = (e.clientX - rect.left) / scale;
+              const y = (e.clientY - rect.top) / scale;
+              onDropIcon(icon, x, y);
+            } catch {
+              // ignore malformed drops
+            }
+          }}
         >
           {backgroundImage && (
             <div

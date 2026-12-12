@@ -590,22 +590,31 @@ const StagePlotEditor = () => {
     }
   };
 
-  const handleAddElement = (type: string, label: string) => {
+  const handleAddElement = (
+    type: string,
+    label: string,
+    options?: { customImageUrl?: string; x?: number; y?: number },
+  ) => {
     if (isViewMode) return;
 
     const stageCanvas = canvasRef.current?.querySelector('[class*="bg-grid-pattern"]');
     const canvasWidth = stageCanvas?.clientWidth || 600;
     const canvasHeight = stageCanvas?.clientHeight || 400;
 
+    // Center the element on the requested point (drop position) or the stage.
+    const clamp = (v: number, max: number) => Math.min(Math.max(0, v), Math.max(0, max - 60));
+    const x = clamp((options?.x ?? canvasWidth / 2) - 30, canvasWidth);
+    const y = clamp((options?.y ?? canvasHeight / 2) - 30, canvasHeight);
+
     const newElement: StageElementProps = {
       id: uuidv4(),
       type,
       label,
-      x: canvasWidth / 2 - 30,
-      y: canvasHeight / 2 - 30,
+      x,
+      y,
       rotation: 0,
       color: getDefaultColorForType(type),
-      customImageUrl: type === "custom-image" ? null : undefined,
+      customImageUrl: options?.customImageUrl ?? (type === "custom-image" ? null : undefined),
       labelVisible: true,
     };
 
@@ -623,6 +632,9 @@ const StagePlotEditor = () => {
       });
     }
   };
+
+  const handleAddLibraryIcon = (icon: { name: string; url: string }, x?: number, y?: number) =>
+    handleAddElement("custom-image", icon.name, { customImageUrl: icon.url, x, y });
 
   const handleSelectElement = (elementId: string | null) => {
     if (isViewMode) return;
@@ -1259,6 +1271,7 @@ const StagePlotEditor = () => {
               onElementDelete={handleElementDelete}
               onElementDuplicate={handleElementDuplicate}
               onElementResize={handleElementResize}
+              onDropIcon={handleAddLibraryIcon}
               isViewMode={isViewMode}
             />
           </div>
@@ -1332,7 +1345,11 @@ const StagePlotEditor = () => {
                 />
               </div>
               <div>
-                <ElementToolbar onAddElement={handleAddElement} />
+                <ElementToolbar
+                  onAddElement={handleAddElement}
+                  userId={user?.id}
+                  onAddIcon={(icon) => handleAddLibraryIcon(icon)}
+                />
               </div>
             </div>
           </>
