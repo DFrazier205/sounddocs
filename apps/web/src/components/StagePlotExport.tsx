@@ -142,6 +142,19 @@ const StagePlotExport = forwardRef<HTMLDivElement, StagePlotExportProps>(({ stag
 
     // Get element styles based on type
     const getElementStyles = () => {
+      // Custom icons (My Icons / uploaded images) get a light tile so line art stays visible.
+      if (element.customImageUrl) {
+        return {
+          className: "rounded-md flex items-center justify-center overflow-hidden",
+          style: {
+            backgroundColor: "#f3f4f6",
+            boxShadow: "0 0 0 1px #d1d5db",
+            padding: "4px",
+            width: `${elementWidth}px`,
+            height: `${elementHeight}px`,
+          },
+        };
+      }
       // Instrument types
       if (
         element.type === "electric-guitar" ||
@@ -268,6 +281,17 @@ const StagePlotExport = forwardRef<HTMLDivElement, StagePlotExportProps>(({ stag
     // Get icon for element type, scale based on size
     const getIconForType = () => {
       const iconSize = Math.max(12, Math.min(24, elementWidth * 0.5)); // Scale icon size based on width
+
+      if (element.customImageUrl) {
+        return (
+          <img
+            src={element.customImageUrl}
+            crossOrigin="anonymous"
+            alt={element.label || "Custom image"}
+            style={{ width: "100%", height: "100%", objectFit: "contain" }}
+          />
+        );
+      }
 
       switch (element.type) {
         case "microphone":
